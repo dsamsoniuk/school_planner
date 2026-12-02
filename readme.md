@@ -1,6 +1,5 @@
-# Planer uczestników
-
+# Szkolny planner
 
 TODO
 
-- prosty monolit + testy, lista uczestnikow, dodawanie do grup, prosta psełdo integracja api pobiera nauczycieli. tabele: teacher,member,group. formularze: member,group 
+    prosty monolit + testy, lista uczestnikow, dodawanie do grup, prosta psełdo integracja api pobiera nauczycieli. tabele: teacher,member,group. formularze: member,group
