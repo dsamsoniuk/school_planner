@@ -2,6 +2,9 @@
 
 namespace App\Story;
 
+use App\Factory\LessonGroupFactory;
+use App\Factory\MemberFactory;
+use App\Factory\TeacherFactory;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
@@ -10,6 +13,12 @@ final class AppStory extends Story
 {
     public function build(): void
     {
-        // SomeFactory::createOne();
+        $teacher = TeacherFactory::createOne();
+        $member = MemberFactory::createOne();
+        LessonGroupFactory::createOne([
+            'name' => 'angielski',
+            'teacher' => $teacher,
+            'addMember' => $member
+        ]);
     }
 }

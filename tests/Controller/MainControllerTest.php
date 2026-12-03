@@ -16,7 +16,7 @@ final class MainControllerTest extends WebTestCase
         $client->request('GET', '/');
 
         // test
-        MemberFactory::createOne();
+        // MemberFactory::createOne();
 
         self::assertResponseIsSuccessful();
     }
