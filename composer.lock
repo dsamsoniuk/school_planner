@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "61216c86eca9f4726204735d369827d2",
+    "content-hash": "0b2b286d56495bc5df9f0efa376e6179",
     "packages": [
         {
             "name": "composer/semver",
@@ -7872,8 +7872,7 @@
                 "issues": "https://github.com/FakerPHP/Faker/issues",
                 "source": "https://github.com/FakerPHP/Faker/tree/v1.24.1"
             },
-            "time": "2024-11-21T13:46:39+00:00",
-            "published-time": "2024-11-21T13:47:18+00:00"
+            "time": "2024-11-21T13:46:39+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -10274,8 +10273,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T13:31:16+00:00",
-            "published-time": "2026-11-26T13:31:21+00:00"
+            "time": "2026-11-26T13:31:16+00:00"
         },
         {
             "name": "zenstruck/foundry",
@@ -10403,8 +10401,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-01T10:51:29+00:00",
-            "published-time": "2026-12-01T10:51:36+00:00"
+            "time": "2026-12-01T10:51:29+00:00"
         }
     ],
     "aliases": [],
@@ -10418,5 +10415,5 @@
         "ext-iconv": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
