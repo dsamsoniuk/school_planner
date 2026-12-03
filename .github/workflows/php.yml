@@ -8,12 +8,28 @@ on:
 
 permissions:
   contents: read
+env:
+  APP_ENV: test
+  DATABASE_URL: "postgresql://school:school@127.0.0.1:5433/school_test?serverVersion=16&charset=utf8mb4"
 
 jobs:
   build:
 
     runs-on: ubuntu-latest
-
+    services:
+      database_test:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: school_test
+          POSTGRES_PASSWORD: school
+          POSTGRES_USER: school
+        options: >-
+          --health-cmd="pg_isready"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+        ports:
+          - 5433:5432
     steps:
     - uses: actions/checkout@v4
 
