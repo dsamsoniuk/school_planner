@@ -13,7 +13,20 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
-
+    services:
+      database_test:
+        image: postgres:16-alpine
+        environment:
+          POSTGRES_DB: school_test
+          POSTGRES_PASSWORD: school
+          POSTGRES_USER: school
+        options: >-
+          --health-cmd="pg_isready"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+        ports:
+          - 5433:5432
     steps:
     - uses: actions/checkout@v4
 
