@@ -1,6 +1,5 @@
 
 services:
-###> doctrine/doctrine-bundle ###
   database:
     image: postgres:${POSTGRES_VERSION:-16}-alpine
     environment:
@@ -15,11 +14,47 @@ services:
       start_period: 60s
     volumes:
       - database_data:/var/lib/postgresql/data:rw
-      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
-      # - ./docker/db/data:/var/lib/postgresql/data:rw
-###< doctrine/doctrine-bundle ###
+    networks:
+      - school_net
+    ports:
+      - "5432:5432"
+
+  database_test:
+    image: postgres:${POSTGRES_VERSION:-16}-alpine
+    environment:
+      POSTGRES_DB: school_test
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+    networks:
+      - school_net
+    ports:
+      - "5433:5432"
+  php:
+    container_name: php_school
+    build: ./
+    volumes:
+      - ./:/app
+    networks:
+      - school_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # dla xdebug
+
+  apache:
+      image: httpd:latest
+      ports:
+        - "80:80"
+      depends_on:
+        - php  
+      networks:
+        - school_net
+      volumes:
+        - ./:/app
+        - ./apache_httpd.conf:/usr/local/apache2/conf/httpd.conf
+
 
 volumes:
 ###> doctrine/doctrine-bundle ###
   database_data:
 ###< doctrine/doctrine-bundle ###
+networks:
+  school_net:
