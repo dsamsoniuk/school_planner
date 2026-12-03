@@ -21,7 +21,7 @@ jobs:
     services:
       database_test:
         image: postgres:16-alpine
-        environment:
+        env:
           POSTGRES_DB: school_test
           POSTGRES_PASSWORD: school
           POSTGRES_USER: school
