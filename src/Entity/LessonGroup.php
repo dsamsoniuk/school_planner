@@ -6,6 +6,7 @@ use App\Repository\LessonGroupRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert ;
 
 #[ORM\Entity(repositoryClass: LessonGroupRepository::class)]
 class LessonGroup
@@ -14,16 +15,18 @@ class LessonGroup
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
-
+    
+    #[Assert\NotNull()]
     #[ORM\ManyToOne(inversedBy: 'lessonGroups')]
-    private ?Teacher $teacher = null;
+    private ?Teacher $teacher;
 
     /**
      * @var Collection<int, Member>
      */
     #[ORM\ManyToMany(targetEntity: Member::class, inversedBy: 'lessonGroups')]
     private Collection $members;
-
+    
+    #[Assert\NotNull()]
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 

@@ -19,6 +19,19 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <div class="alert-container">
+            {% for label,messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <div>
+            {% block body %}{% endblock %}
+        </div>
+
     </body>
 </html>

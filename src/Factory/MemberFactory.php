@@ -34,8 +34,8 @@ final class MemberFactory extends PersistentObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'address' => self::faker()->text(255),
-            'username' => self::faker()->text(255),
+            'address' => self::faker()->text(30),
+            'username' => self::faker()->text(10),
         ];
     }
 
