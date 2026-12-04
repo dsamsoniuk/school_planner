@@ -6,14 +6,14 @@
 
 <div class="example-wrapper">
 
-   <h1>Dostępne grupy</h1>
+   <h1>Available groups</h1>
 
     <table id="table">
         <thead>
             <tr>
                 <td>teacher</td>
                 <td>group name</td>
-                <td>members qty</td>
+                <td>members</td>
             </tr>
         </thead>
         <tbody>
@@ -21,11 +21,28 @@
             <tr>
                 <td>{{ group.teacher.username }}</td>
                 <td>{{ group.name }}</td>
-                <td>{{ group.members|length }}</td>
+                <td>
+                    {{ 'Count: ' ~ group.members|length }}
+                    <hr>
+                    <ul>
+                    {% for member in group.members %}
+                        <li>{{ member.username }}</li>
+                    {% endfor %}
+                    </ul>
+
+                </td>
             </tr>
+
             {% endfor %}
         </tbody>
 
     </table>
+
+    <h1>Available members</h1>
+    <ul>
+    {% for member in members %}
+        <li>{{ member.username ~ ', address: ' ~ member.address }}</li>
+    {% endfor %}
+    </ul>
 </div>
 {% endblock %}

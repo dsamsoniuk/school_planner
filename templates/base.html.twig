@@ -29,6 +29,11 @@
             {% endfor %}
         </div>
 
+        <ul>
+            <li><a href="{{path('app_main')}}">{{ 'main'|trans }}</a></li>
+            <li><a href="{{path('app_group')}}">{{ 'group'|trans }}</a></li>
+        </ul>
+
         <div>
             {% block body %}{% endblock %}
         </div>

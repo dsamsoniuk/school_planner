@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\LessonGroup;
 use App\Form\LessonGroupFormType;
 use App\Repository\LessonGroupRepository;
+use App\Repository\MemberRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Psr\Log\LoggerInterface;
@@ -17,14 +18,17 @@ final class GroupController extends AbstractController
 {
     #[Route('/groups', name: 'app_group')]
     public function index(
-        LessonGroupRepository $lessonGroupRepository
+        LessonGroupRepository $lessonGroupRepository,
+        MemberRepository $memberRepository
     ): Response
     {
 
         $groups = $lessonGroupRepository->findAll();
+        $members = $memberRepository->findAll();
 
         return $this->render('group/index.html.twig', [
             'groups' => $groups,
+            'members' => $members,
         ]);
     }
 
