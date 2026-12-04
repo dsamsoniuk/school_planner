@@ -28,6 +28,6 @@ final class GroupControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         // self::assertSelectorCount(1, '#table tbody tr');
-        self::assertCount(1, $crowler->filter('#table tr'));
+        self::assertCount(1, $crowler->filter('#table tbody tr'));
     }
 }
