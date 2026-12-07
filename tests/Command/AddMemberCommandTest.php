@@ -3,13 +3,14 @@
 namespace App\Tests\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Exception\RuntimeException;
+use Zenstruck\Foundry\Test\ResetDatabase;
 
 final class AddMemberCommandTest extends KernelTestCase
 {
+    use ResetDatabase;
     public function testAddSuccess(){
 
         self::bootKernel();
@@ -19,7 +20,7 @@ final class AddMemberCommandTest extends KernelTestCase
 
         $tester->execute([
             'username' => 'jacek',
-            'address' => 'ul. Pokatna 14',
+            'address' => 'ul.Pokatna14',
         ]);
         $tester->assertCommandIsSuccessful();
 
